@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
 const nodes=new Map();const el=s=>{if(!nodes.has(s))nodes.set(s,{innerHTML:'',textContent:'',hidden:false,disabled:false,querySelector:el,querySelectorAll:()=>[],close(){},showModal(){},reset(){},addEventListener(){},classList:{toggle(){},add(){},remove(){}},style:{},setAttribute(){}});return nodes.get(s)};
-const ctx={document:{querySelector:el,querySelectorAll:()=>[],addEventListener(){}},setTimeout(){},clearTimeout(){},setInterval(){},URL,console};vm.createContext(ctx);
+const ctx={document:{querySelector:el,querySelectorAll:()=>[],addEventListener(){}},setTimeout(){},clearTimeout(){},setInterval(){},URL,console,crypto:require('crypto').webcrypto};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../public/secure.js'),'utf8').replace(';run(init);',';'),ctx);
 (async()=>{
 vm.runInContext("workspaces=[{id:1,name:'Main workspace',note:'',role:'user',records:3,docs:0}];wsId=1;user={id:1,role:'admin'};records=[{id:1,kind:'buildings',data:{name:'Office'}},{id:2,kind:'devices',data:{name:'Server',building:'1',ip:'198.51.100.10\\n2001:db8::10',note:'Maintenance Friday',software:'Docker nginx:1.27'}},{id:3,kind:'credentials',data:{name:'SSH access',device:'2',username:'admin'}}];page='devices';render();edit('devices',2)",ctx);
@@ -97,6 +97,10 @@ vm.runInContext("toggleClosed('tree','Kunde <A>');credTab='Gone';render()",ctx);
 assert.equal(vm.runInContext("normFolder(' Kunde  A / Server / ')",ctx),'Kunde A/Server');
 vm.runInContext("user.role='reader';workspaces[0].role='user';render()",ctx);assert(!nodes.get('#main').innerHTML.includes('data-folder-rename'));
 vm.runInContext("user.role='admin';workspaces[0].role='sysadmin';records=records.filter(r=>![60,61,62].includes(r.id))",ctx);
+// password generator
+vm.runInContext("closeModal();edit('credentials',3)",ctx);{const f=nodes.get('#fields').innerHTML;assert(f.includes('data-pw-gen="1"'));assert(f.includes('value="20" selected'));assert(f.includes('data-pw-copy'));}
+vm.runInContext("closeModal()",ctx);
+{const ps=JSON.parse(vm.runInContext("JSON.stringify(Array.from({length:300},(_,i)=>genPassword(i%2?16:32,i%3!==0)))",ctx));ps.forEach((p,i)=>{assert.equal(p.length,i%2?16:32);assert(/[A-Z]/.test(p)&&/[a-z]/.test(p)&&/[2-9]/.test(p));assert(!/[0O1lI]/.test(p));assert.equal(/[!#%+=?@\-_.]/.test(p),i%3!==0)});assert.equal(new Set(ps).size,300);}
 // 2FA setup: QR code from the otpauth URI, drawn locally as SVG
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../public/assets/vendor/qrcode/qrcode.js'),'utf8'),ctx);
 vm.runInContext("loadScript=async()=>{};api=async a=>a==='totp_begin'?{secret:'JBSWY3DPEHPK3PXP',uri:'otpauth://totp/CiegoLink%3Amarco?secret=JBSWY3DPEHPK3PXP&issuer=CiegoLink&algorithm=SHA1&digits=6&period=30'}:{}",ctx);
@@ -167,5 +171,5 @@ vm.runInContext("closeModal();user.role='admin';docList=[{id:5,title:'Runbook <x
 vm.runInContext("startDocEdit(docCur)",ctx);{const d=nodes.get('#docpane').innerHTML;assert(d.includes('data-cmd="bold"'));assert(d.includes('data-docmode="md"'));assert(d.includes('id="doc-visual"'));}
 vm.runInContext("docEdit=null;docDirty=false;user.role='reader';render()",ctx);{const m=nodes.get('#main').innerHTML;assert(!m.includes('data-doc-new'));assert(!nodes.get('#docpane').innerHTML.includes('data-doc-edit'));}
 vm.runInContext("user.role='admin';docCur=null",ctx);
-console.log('PASS: password folders (panel, subfolders, groups, collapse), generated temporary password, delete user dialog, 2FA QR code, workspace roles (admin edits, user reads, members, access per user), workspaces (switcher, manage, delete confirmation), several connection maps, hide boxes per map, add-to-map picker, zoom controls, info tab with manual, audit paging + search, system tab, half-width rack items, IP links, version, software library, export & import in account popup, CSV escaping, full-page map, stats only on overview, IP type list, device credentials copy, autofill off, connection map, admin popup, device ping, Web control, IP sort ascending, list inputs, Webmin field, IP range tabs, English forms, wide fields, external IP and software search, Files button, escaped filenames, reader UI permissions.');
+console.log('PASS: password generator, password folders (panel, subfolders, groups, collapse), generated temporary password, delete user dialog, 2FA QR code, workspace roles (admin edits, user reads, members, access per user), workspaces (switcher, manage, delete confirmation), several connection maps, hide boxes per map, add-to-map picker, zoom controls, info tab with manual, audit paging + search, system tab, half-width rack items, IP links, version, software library, export & import in account popup, CSV escaping, full-page map, stats only on overview, IP type list, device credentials copy, autofill off, connection map, admin popup, device ping, Web control, IP sort ascending, list inputs, Webmin field, IP range tabs, English forms, wide fields, external IP and software search, Files button, escaped filenames, reader UI permissions.');
 })().catch(e=>{console.error(e);process.exitCode=1});

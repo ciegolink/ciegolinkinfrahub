@@ -148,6 +148,7 @@ function fig(string $img,string $caption):string{return '<figure><a href="img/'.
 <ul>
 <li><b>Show</b> displays the password for 30 seconds; <b>Copy</b> puts it on the clipboard (HTTPS required). The clipboard is not cleared automatically.</li>
 <li>Leave the password field empty when editing to keep the existing password.</li>
+<li><b>Generate</b> under the password field creates a strong random password (16 to 48 characters, optionally without symbols) and shows it; the eye toggles the view, the key copies it. It is only stored when you click <b>Save</b>. Letters and digits that look alike (0/O, 1/l/I) are left out.</li>
 <li><b>Files:</b> attach configuration files, SSH keys or encrypted connection files (up to 5 MiB per file, 50 MiB per entry). Files are stored encrypted and are only downloaded, never opened by the hub.</li>
 <li>Every reveal, copy and download is written to the audit log.</li>
 <li><b>Folders:</b> type a folder name in the field <b>Folder</b> (or pick an existing one); a “/” makes a subfolder, e.g. <code>Customer Ltd./Server</code>. The folders are listed on the left with the number of entries: <b>All</b>, every folder and subfolder, <b>No folder</b>. In the list the entries are grouped by folder; click a folder heading to collapse or expand it (remembered in your browser). <b>Rename</b> at a folder heading moves all its entries and subfolders at once; use an existing name to merge two folders, an empty name to remove the folder.</li>

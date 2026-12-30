@@ -4,6 +4,10 @@ The current version is in the file `VERSION` and is shown in the footer of every
 Versioning: MAJOR.MINOR.PATCH - MINOR for new features, PATCH for fixes. A MAJOR change would need a data migration and is announced here.
 Update: see `UPDATE.md` (`docker compose up -d --build`). No manual steps unless stated.
 
+## 1.0.2 - 2026-12-30
+- **Password generator** in the password manager form: Generate, length 16–48, symbols on/off, show and copy; created in the browser with its cryptographic random source.
+- README: new screenshots (overview, password manager, documentation, connection maps, racks).
+
 ## 1.0.1 - 2026-11-07
 - **Workspaces**: one workspace per customer or project, chosen at the top of the sidebar. Locations, devices, IP addresses, credentials and files, racks, connection maps, documentation and maintenance windows belong to one workspace; users, audit log, software library and API tokens are shared. Administrators create, rename and delete workspaces under My account → Workspaces (deleting needs the workspace name and the current password). Export and import work on the open workspace.
 - **Access per workspace**: accounts are system administrators (everything, every workspace) or users. Users only see the workspaces they are members of, as **workspace admin** (changes content, members, name, export/import) or **workspace user** (sees everything including passwords, changes nothing). Set under My account → Workspaces → Members or per user under User management. A new workspace is visible to system administrators only until members are added. Existing "Edit" accounts become workspace admins and "Read" accounts workspace users of every existing workspace, so nobody loses access by the update.

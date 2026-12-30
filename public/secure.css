@@ -254,3 +254,9 @@ svg.chev{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-w
 .credtable{width:100%;table-layout:fixed}.credtable td:nth-child(1){width:28%}.credtable td:nth-child(2){width:26%}.credtable td:nth-child(4){width:150px}
 .credtable td{overflow-wrap:anywhere}
 @media(max-width:900px){.vault{grid-template-columns:1fr}.credtree{position:static;max-height:260px}.credtable{table-layout:auto}}
+/* password generator */
+#fields .pwgen{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+#fields .pwgen select{width:auto;min-width:0;padding:7px 9px}
+#fields .pwgen button:not(.iconbtn){padding:7px 12px}
+#fields .pwgen .check{display:inline-flex;align-items:center;gap:6px;font-size:13px;margin:0}
+#fields .pwgen .check input{width:auto;margin:0}

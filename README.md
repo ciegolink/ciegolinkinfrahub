@@ -38,10 +38,13 @@ The script asks for the URL, creates `.env`, starts the containers and shows the
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/683757210-5a8955af-7f70-4759-b1b6-b9a742beaa74.jpg" width="49%" alt="Overview">
-  <img src="screenshots/683757217-0df16e9d-e4a2-42ed-877d-d31d4a0a54f1.jpg" width="49%" alt="Password manager">
+  <img src="screenshots/overview.png" width="49%" alt="Overview with devices and status">
+  <img src="screenshots/password-manager.png" width="49%" alt="Password manager with folders">
 </p>
 <p align="center">
-  <img src="screenshots/683757189-b2984659-9c1a-4a30-a99a-29946e7a9dc8.jpg" width="49%" alt="IP management">
-  <img src="screenshots/683757203-80f37224-58ee-4741-a992-49dd0d366ad4.jpg" width="49%" alt="Connection map">
+  <img src="screenshots/connection-map.png" width="49%" alt="Connection map">
+  <img src="screenshots/racks.png" width="49%" alt="Rack management">
+</p>
+<p align="center">
+  <img src="screenshots/documentation.png" width="49%" alt="Team documentation">
 </p>
