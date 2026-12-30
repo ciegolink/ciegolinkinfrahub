@@ -6,6 +6,7 @@ Update: see `UPDATE.md` (`docker compose up -d --build`). No manual steps unless
 
 ## 1.0.2 - 2026-12-30
 - **Password generator** in the password manager form: Generate, length 16–48, symbols on/off, show and copy; created in the browser with its cryptographic random source.
+- **Status check per device**: Ping (ICMP, default), TCP port (for servers that do not answer ping, port selectable, default 443) or Off (skipped by the automatic check, no Ping button, card shows “Check off”). Included in export and import.
 - README: new screenshots (overview, password manager, documentation, connection maps, racks).
 
 ## 1.0.1 - 2026-11-07

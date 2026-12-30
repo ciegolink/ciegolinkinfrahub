@@ -95,6 +95,7 @@ function fig(string $img,string $caption):string{return '<figure><a href="img/'.
 </ul>
 <h3>Reachability (ping)</h3>
 <p>All devices are checked automatically when the page loads and every 5 minutes while it is open. <b>Ping</b> on a card checks one device, <b>Ping all devices</b> all of them. The check runs from the server, so it shows whether the hub's server can reach the device. Where ping is not available a TCP check is used.</p>
+<p><b>Status check</b> in the device form sets how a device is checked: <b>Ping (ICMP)</b> (default), <b>TCP port</b> for servers that do not answer ping (the hub connects to the port, e.g. 443 for a web server or 22 for SSH; empty = 443), or <b>Off</b>: the device is skipped by the automatic check, the Ping button is hidden and the card shows “Check off”.</p>
 </section>
 
 <section id="ips"><h2>IP management</h2>
@@ -282,7 +283,7 @@ function fig(string $img,string $caption):string{return '<figure><a href="img/'.
 <dt>I lost my phone with the authenticator app.</dt><dd>Ask the server administrator. On the server they run <code>docker compose exec -it -u www-data hub php /var/www/ciegolinkinfrahub/bin/install.php reset-user</code>; you then sign in with a new temporary password and set up 2FA again.</dd>
 <dt>“Session expired” or I am signed out.</dt><dd>After 15 minutes without activity or 8 hours in total the session ends. Sign in again, optionally with <b>Stay signed in for 30 days</b>. A password or role change also ends remembered devices.</dd>
 <dt>“Record changed. Refresh the page.”</dt><dd>Someone else saved the same entry in the meantime. Reload the page and repeat your change.</dd>
-<dt>A device shows “Offline” although it works.</dt><dd>The check runs from the hub's server. The device may block ping, or the server cannot reach the network (e.g. internal addresses without VPN).</dd>
+<dt>A device shows “Offline” although it works.</dt><dd>The check runs from the hub's server. The device may block ping: set <b>Status check</b> to <b>TCP port</b> or <b>Off</b> in the device form. Or the server cannot reach the network (e.g. internal addresses without VPN).</dd>
 <dt>The software upload fails with “too large”.</dt><dd>The limit shown above the list is set by the server. The administrator can raise it (see <code>INSTALL.md</code>, section 8).</dd>
 <dt>There is no Terminal button.</dt><dd>The terminal is for administrators only and must be enabled on the server (see <code>INSTALL.md</code>, section 7).</dd>
 <dt>“HOST KEY CHANGED” in the terminal.</dt><dd>The device presents a different host key than before. If the device was reinstalled on purpose, use <b>Forget stored host key</b> in the connect dialog. Otherwise do not connect and check the device: this can indicate an attack.</dd>

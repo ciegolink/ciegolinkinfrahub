@@ -125,6 +125,16 @@ class SecurityChecks(unittest.TestCase):
         self.assertFalse(res['203.0.113.77']['up'],res)
         self.assertEqual(self.reader.call('ping',{'id':999999})[0],404)
         self.assertEqual(API(self.base).call('ping',{'id':dev['id']})[0],403)
+        # status check per device: TCP to a port instead of ping, or off
+        self.assertEqual(self.save('devices',{'name':'TCP target','building':str(b),'internal_ips':'127.0.0.1','check':'tcp','check_port':port})[0],200)
+        tcp=next(r for r in self.records() if r['data']['name']=='TCP target')
+        st,out=self.reader.call('ping',{'id':tcp['id']});self.assertEqual(st,200,out);self.assertEqual((out['results'][0]['up'],out['results'][0]['method']),(True,'tcp:'+port))
+        self.assertEqual(self.save('devices',{'name':'Off target','building':str(b),'internal_ips':'127.0.0.1','check':'off','check_port':'22'})[0],200)
+        off=next(r for r in self.records() if r['data']['name']=='Off target');self.assertEqual(off['data']['check_port'],'')
+        self.assertEqual(self.reader.call('ping',{'id':off['id']})[0],422)
+        self.assertEqual(self.save('devices',{'name':'Bad check','building':str(b),'check':'udp'})[0],422)
+        self.assertEqual(self.save('devices',{'name':'Bad port','building':str(b),'check':'tcp','check_port':'70000'})[0],422)
+        exp=self.admin.call('export',{})[1];self.assertEqual(next(d for d in exp['devices'] if d['name']=='TCP target')[ 'status_check'],'tcp')
     def test_05d_map(self):
         b=next(r for r in self.records() if r['kind']=='buildings')['id']
         self.assertEqual(self.save('devices',{'name':'Map device','building':str(b)})[0],200)
